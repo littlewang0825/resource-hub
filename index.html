@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>资源聚合展示平台</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶部搜索栏：滚动时吸顶 -->
+  <header class="top-bar">
+    <div class="brand">资源聚合平台</div>
+    <input id="searchInput" type="search" placeholder="搜索资源标题或简介..." />
+  </header>
+
+  <div class="layout">
+    <!-- 固定分类边栏 -->
+    <aside class="sidebar">
+      <h2>分类导航</h2>
+      <ul id="categoryList"></ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="content">
+      <!-- 轮播/推荐区 -->
+      <section class="carousel" aria-label="推荐资源">
+        <div id="carouselContent" class="carousel-content"></div>
+        <div class="carousel-controls">
+          <button id="prevSlide" type="button">上一张</button>
+          <button id="nextSlide" type="button">下一张</button>
+        </div>
+      </section>
+
+      <!-- 列表视图 -->
+      <section id="listView">
+        <div class="list-header">
+          <h2 id="listTitle">全部资源</h2>
+          <span id="resultCount"></span>
+        </div>
+        <div id="errorState" class="state-box hidden">
+          <p>数据加载失败，请稍后重试或检查数据源。</p>
+          <p class="hint">触发方式：在网址后加 ?simulateError=1</p>
+        </div>
+        <div id="emptyState" class="state-box hidden">
+          <p>没有找到符合条件的资源，请更换关键词或分类。</p>
+        </div>
+        <ul id="resourceList" class="resource-list"></ul>
+        <div id="pagination" class="pagination"></div>
+      </section>
+
+      <!-- 详情视图 -->
+      <section id="detailView" class="detail-view hidden">
+        <button id="backToList" type="button">← 返回列表</button>
+        <div id="detailContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
